@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Export Center | Noori Website Builder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="icon" href="InShot_۲۰۲۵۱۲۰۵_۲۱۴۲۲۵۸۰۴.jpg" sizes="any" />
+  <style>
+    :root {--accent:#0b5ed7;--accent-rgb:11,94,215;--accent-weak:#7fb7ff;--danger:#d32f2f;--bg:#ffffff;--bg-alt:#f6f9fc;--panel:#ffffff;--text:#0f1720;--muted:#6b7280;--border:rgba(15,23,32,.08);--radius:18px;--focus:0 0 0 3px rgba(11,94,215,.35)}
+    [data-theme='dark'] {--bg:#0e141a;--bg-alt:#141e27;--panel:#1b2732;--text:#f2f6fa;--muted:#9aa8b4;--border:rgba(255,255,255,.1);--danger:#f25f5f}
+    * {box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    body {margin:0;background:radial-gradient(circle at 80% 18%,rgba(var(--accent-rgb),.08),transparent 60%),var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    header {height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 .9rem 0 1.1rem;position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--border);z-index:20;backdrop-filter:saturate(180%) blur(12px)}
+    .brand {display:flex;align-items:center;gap:.55rem;font-weight:800;color:var(--accent);font-size:1rem;letter-spacing:.4px}
+    .brand img{width:30px;height:30px;border-radius:12px;object-fit:cover;box-shadow:0 10px 26px -12px rgba(var(--accent-rgb),.55)}
+    .theme-toggle {background:var(--bg-alt);border:1px solid var(--border);color:var(--text);padding:.5rem .9rem;border-radius:14px;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;font-weight:600;transition:.25s}
+    .theme-toggle:hover,.theme-toggle:focus{box-shadow:var(--focus);outline:none}
+    main {width:100%;max-width:1220px;margin:1.4rem auto 2.6rem auto;padding:0 1rem 4rem 1rem;flex:1 1 auto;display:flex;flex-direction:column;gap:1.4rem}
+    .intro {background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.4rem 1rem 1.4rem;box-shadow:0 14px 46px -12px rgba(3,12,36,.18);position:relative;overflow:hidden}
+    .intro:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 95% 12%,rgba(var(--accent-rgb),.12),transparent 60%);pointer-events:none}
+    h1 {margin:0 0 1rem 0;font-size:1.3rem;display:flex;align-items:center;gap:.5rem;font-weight:800;color:var(--accent)}
+    h1 i{font-size:1.15rem}
+    .meta {display:flex;flex-wrap:wrap;gap:.65rem;margin:.2rem 0 1.1rem 0;font-size:.68rem;color:var(--muted);letter-spacing:.3px}
+    .meta span{background:var(--bg-alt);padding:.35rem .7rem;border-radius:10px;border:1px solid var(--border)}
+    .help-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin:0 0 .6rem 0}
+    .help-card {background:var(--bg-alt);padding:.85rem .95rem;border-radius:16px;border:1px solid var(--border);font-size:.72rem;line-height:1.9;position:relative;overflow:hidden}
+    .help-card i{color:var(--accent);margin-left:.3rem}
+    .help-card strong{color:var(--accent)}
+    .frame-wrap {background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:1rem;box-shadow:0 14px 46px -12px rgba(3,12,36,.16);position:relative}
+    #previewFrame {width:100%;min-height:620px;border:none;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(3,12,36,.08);display:block}
+    .toolbar {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.65rem;margin-top:1.2rem}
+    .out-btn {background:var(--accent);color:#fff;border:none;border-radius:14px;padding:.85rem 1rem;font-size:.76rem;font-weight:700;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;justify-content:center;letter-spacing:.4px;position:relative;overflow:hidden;transition:.25s}
+    .out-btn i{font-size:1rem}
+    .out-btn:hover,.out-btn:focus{transform:translateY(-3px);box-shadow:0 14px 40px -10px rgba(var(--accent-rgb),.55);outline:none}
+    .out-btn.secondary{background:var(--bg-alt);color:var(--text);border:1px solid var(--border)}
+    .out-btn.secondary:hover{background:var(--accent);color:#fff;border-color:rgba(var(--accent-rgb),.6)}
+    footer {position:fixed;right:0;left:0;bottom:0;height:32px;background:var(--panel);border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem;padding:0 .9rem;font-size:.62rem;color:var(--muted);letter-spacing:.4px;z-index:40}
+    footer span:last-child{margin-right:auto}
+    .progress-overlay{position:fixed;inset:0;background:rgba(10,14,20,.55);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:200}
+    .progress-box{background:var(--panel);border:1px solid var(--border);padding:1.3rem 1.6rem;border-radius:20px;min-width:260px;max-width:340px;display:flex;flex-direction:column;gap:.9rem;box-shadow:0 18px 60px -10px rgba(3,12,36,.45)}
+    .progress-box h2{margin:0;font-size:.9rem;color:var(--accent);display:flex;align-items:center;gap:.5rem;font-weight:800}
+    .progress-bar-wrap{height:8px;background:var(--bg-alt);border-radius:50px;overflow:hidden;border:1px solid var(--border)}
+    .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-weak) 100%);transition:width .35s}
+    .small{font-size:.6rem;color:var(--muted);line-height:1.8}
+    @media (max-width:850px){#previewFrame{min-height:520px}}
+    @media (max-width:620px){.toolbar{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}.help-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="InShot_۲۰۲۵۱۲۰۵_۲۱۴۲۲۵۸۰۴.jpg" alt="Noori logo" /><span>Export Center</span></div>
+    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="out-btn secondary" onclick="window.location='editor.html'" type="button"><i class="fa-solid fa-arrow-left"></i> Back to Editor</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1><i class="fa-solid fa-file-export"></i> Export Your Site</h1>
+      <div class="meta">
+        <span id="metaTemplate">Template: N/A</span>
+        <span id="metaSize">Approximate size: N/A</span>
+        <span id="metaNodes">Elements: N/A</span>
+        <span id="metaImages">Images: N/A</span>
+      </div>
+      <div class="help-grid">
+        <div class="help-card"><i class="fa-solid fa-image"></i><strong>Image</strong> Ideal for quick previews or sharing; full page at 2x resolution.</div>
+        <div class="help-card"><i class="fa-solid fa-file-pdf"></i><strong>PDF</strong> Auto-paginates long layouts into a tidy document.</div>
+        <div class="help-card"><i class="fa-solid fa-file-archive"></i><strong>ZIP</strong> Includes HTML, assets, fonts, and any local or remote scripts.</div>
+        <div class="help-card"><i class="fa-solid fa-code"></i><strong>HTML</strong> Clean sanitized source ready for direct use.</div>
+        <div class="help-card"><i class="fa-solid fa-copy"></i><strong>Copy Source</strong> Grab the markup for other editors instantly.</div>
+      </div>
+    </section>
+    <section class="frame-wrap">
+      <iframe id="previewFrame" title="Template preview"></iframe>
+      <div class="toolbar" aria-label="Export actions">
+        <button class="out-btn" id="downloadImg"><i class="fa-solid fa-image"></i> Download Image</button>
+        <button class="out-btn" id="downloadPdf"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+        <button class="out-btn" id="downloadZip"><i class="fa-solid fa-file-archive"></i> Download ZIP</button>
+        <button class="out-btn" id="downloadZipMulti" style="display:none"><i class="fa-solid fa-layer-group"></i> Multi-page ZIP</button>
+        <button class="out-btn" id="downloadHtml"><i class="fa-solid fa-file-code"></i> HTML</button>
+        <button class="out-btn" id="copyClipboard"><i class="fa-solid fa-copy"></i> Copy Source</button>
+        <button class="out-btn secondary" id="openProject"><i class="fa-solid fa-up-right-from-square"></i> Open in Tab</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span id="footStatus">Ready</span>
+    <span id="footTheme">Theme: Light</span>
+    <span id="footWarn"></span>
+  </footer>
+  <div class="progress-overlay" id="progressOverlay" role="alert" aria-live="polite">
+    <div class="progress-box">
+      <h2><i class="fa-solid fa-spinner fa-spin"></i><span id="progTitle">Processing...</span></h2>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progBar"></div></div>
+      <div class="small" id="progMsg">Preparing...</div>
+    </div>
+  </div>
+  <script>
+    // Theme
+    (function(){
+      const root=document.documentElement;
+      const key='welcome_theme';
+      const btn=document.getElementById('themeToggle');
+      const saved=localStorage.getItem(key);
+      if(saved){
+        root.setAttribute('data-theme',saved);
+      }else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+        root.setAttribute('data-theme','dark');
+      }
+      function sync(){
+        const dark=root.getAttribute('data-theme')==='dark';
+        btn.innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+        btn.setAttribute('aria-pressed',dark);
+        document.getElementById('footTheme').textContent='Theme: '+(dark?'Dark':'Light');
+      }
+      btn.addEventListener('click',()=>{
+        const dark=root.getAttribute('data-theme')==='dark';
+        root.setAttribute('data-theme',dark?'light':'dark');
+        localStorage.setItem(key,dark?'light':'dark');
+        sync();
+      });
+      sync();
+    })();
+
+    // Utility: sanitize html for preview frame (remove active scripts)
+    function sanitizePreviewHtml(html){
+      try{
+        const parser=new DOMParser();
+        const doc=parser.parseFromString(html,'text/html');
+        Array.from(doc.querySelectorAll('script,iframe')).forEach((n)=>n.remove());
+        Array.from(doc.querySelectorAll('*')).forEach((el)=>{
+          Array.from(el.attributes).forEach((attr)=>{
+            const name=attr.name.toLowerCase();
+            const val=String(attr.value||'');
+            if(name.startsWith('on')) el.removeAttribute(attr.name);
+            if((name==='href'||name==='src') && /^javascript:/i.test(val)) el.removeAttribute(attr.name);
+            if(name==='style' && /expression|url\(\s*javascript:/i.test(val)) el.removeAttribute(attr.name);
+          });
+        });
+        return '<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+      }catch(e){
+        return html;
+      }
+    }
+
+    function getRawHtml(){
+      let html=localStorage.getItem('exportedTemplate');
+      if(!html) html='<div style="color:red;padding:2em">No template is available for preview.</div>';
+      return html;
+    }
+    function getPreviewHtml(){return sanitizePreviewHtml(getRawHtml());}
+    function getBundle(){
+      try{return JSON.parse(localStorage.getItem('mp_export_bundle')||'null');}catch(e){return null;}
+    }
+
+    const frame=document.getElementById('previewFrame');
+    frame.srcdoc=getPreviewHtml();
+    frame.addEventListener('load',()=>{
+      try{
+        const doc=frame.contentDocument;
+        metaFromDoc(doc);
+        ensureFont(doc);
+      }catch(e){}
+    });
+
+    // ---------- Export preparation helpers ----------
+    function encodePathSegments(path){
+      return path.split('/').filter(Boolean).map((seg)=>encodeURIComponent(seg)).join('/');
+    }
+
+    function buildTemplateInfo(templateFile, baseHrefOverride){
+      const info={
+        templateFile:templateFile||'',
+        encodedPrefix:'',
+        decodedPrefix:'',
+        baseHrefFull:'',
+        basePathEncoded:''
+      };
+      if(templateFile){
+        const parts=templateFile.split('/').filter(Boolean);
+        if(parts.length){
+          parts.pop();
+          if(parts.length){
+            info.decodedPrefix=parts.join('/');
+            info.encodedPrefix='templates/'+encodePathSegments(parts.join('/'))+'/';
+          }
+        }
+      }
+      if(baseHrefOverride){
+        try{
+          const baseUrl=new URL(baseHrefOverride, window.location.href);
+          info.baseHrefFull=baseUrl.href;
+          info.basePathEncoded=baseUrl.pathname.replace(/^\//,'');
+          if(info.basePathEncoded && !info.basePathEncoded.endsWith('/')) info.basePathEncoded+='/';
+        }catch(_){ }
+      }
+      if(!info.baseHrefFull && info.encodedPrefix){
+        try{
+          const fallback=new URL(info.encodedPrefix, window.location.origin+'/');
+          info.baseHrefFull=fallback.href;
+          info.basePathEncoded=fallback.pathname.replace(/^\//,'');
+          if(info.basePathEncoded && !info.basePathEncoded.endsWith('/')) info.basePathEncoded+='/';
+        }catch(_){ }
+      }
+      return info;
+    }
+
+    function normalizeAssetPrefix(prefix){
+      if(!prefix) return '';
+      let cleaned=String(prefix).replace(/\\/g,'/').replace(/^\/+/,'');
+      if(cleaned && !cleaned.endsWith('/')) cleaned+='/';
+      return cleaned;
+    }
+
+    function sanitizeAssetSegment(seg){
+      if(!seg) return '_';
+      return seg.replace(/\s+/g,'-').replace(/[^\w\-.]+/g,'-');
+    }
+
+    function detectAssetTypeFromPath(path){
+      const clean=(path||'').split('?')[0].split('#')[0];
+      const ext=(clean.split('.').pop()||'').toLowerCase();
+      if(ext==='css') return 'style';
+      if(ext==='js'||ext==='mjs') return 'script';
+      if(['png','jpg','jpeg','gif','svg','webp','avif','bmp','ico'].includes(ext)) return 'image';
+      if(['woff','woff2','ttf','otf','eot'].includes(ext)) return 'font';
+      if(['mp4','webm','ogg','mp3','wav'].includes(ext)) return 'media';
+      return 'binary';
+    }
+
+    function resolveLocalAssetFromAbsolute(absUrl, info, assetPrefix){
+      if(!absUrl || !info) return null;
+      let url;
+      try{url=new URL(absUrl, window.location.href);}catch(_){return null;}
+      if(url.origin!==window.location.origin) return null;
+      let encodedPath=url.pathname.replace(/^\//,'');
+      if(!encodedPath) return null;
+      if(info.basePathEncoded && encodedPath.startsWith(info.basePathEncoded)){
+        encodedPath=encodedPath.slice(info.basePathEncoded.length);
+      }else if(info.encodedPrefix && encodedPath.startsWith(info.encodedPrefix)){
+        encodedPath=encodedPath.slice(info.encodedPrefix.length);
+      }
+      if(!encodedPath) return null;
+      const decodedPath=decodeURIComponent(encodedPath);
+      const prefix=normalizeAssetPrefix(assetPrefix);
+      const zipPath=(prefix?prefix:'')+decodedPath;
+      const publicPath=encodeURI(zipPath)+(url.search||'')+(url.hash||'');
+      return {
+        fetchHref:url.href,
+        zipPath,
+        publicPath,
+        isRemote:false,
+        templateInfo:info,
+        basePrefix:prefix,
+        originalHref:absUrl
+      };
+    }
+
+    function resolveLocalAsset(value, info, assetPrefix){
+      if(!value) return null;
+      const trimmed=value.trim();
+      if(!trimmed || /^data:/i.test(trimmed) || /^(mailto:|tel:|about:|#)/i.test(trimmed)) return null;
+      if(/^https?:/i.test(trimmed) || /^\/\//.test(trimmed)) return null;
+      let baseHref=info.baseHrefFull || window.location.href;
+      let url;
+      try{url=new URL(trimmed, baseHref);}catch(_){return null;}
+      return resolveLocalAssetFromAbsolute(url.href, info, assetPrefix);
+    }
+
+    function resolveRemoteAsset(rawValue, assetPrefix){
+      if(!rawValue) return null;
+      let href=rawValue.trim();
+      if(!href || /^data:/i.test(href) || /^(mailto:|tel:|about:|#)/i.test(href)) return null;
+      if(href.startsWith('//')) href=(window.location.protocol||'https:')+href;
+      let url;
+      try{url=new URL(href, window.location.href);}catch(_){return null;}
+      if(url.protocol==='blob:') return null;
+      const prefix=normalizeAssetPrefix(assetPrefix);
+      const hostSegment=sanitizeAssetSegment(url.hostname||'external');
+      const pathSegments=url.pathname.split('/').filter(Boolean).map((seg)=>sanitizeAssetSegment(decodeURIComponent(seg)));
+      if(!pathSegments.length || url.pathname.endsWith('/')) pathSegments.push('index');
+      let fileName=pathSegments.pop();
+      const querySuffix=url.search?'-'+sanitizeAssetSegment(url.search.slice(1)):'';
+      if(querySuffix){
+        const dot=fileName.lastIndexOf('.');
+        if(dot>0){
+          fileName=fileName.slice(0,dot)+querySuffix+fileName.slice(dot);
+        }else{
+          fileName=fileName+querySuffix;
+        }
+      }
+      pathSegments.push(fileName);
+      const remotePath=['external',hostSegment,...pathSegments].join('/');
+      const zipPath=(prefix?prefix:'')+remotePath;
+      const publicPath=encodeURI(zipPath)+(url.search||'')+(url.hash||'');
+      return {
+        fetchHref:url.href,
+        zipPath,
+        publicPath,
+        isRemote:true,
+        basePrefix:prefix,
+        originalHref:rawValue
+      };
+    }
+
+    function computeAssetForUrl(rawValue, ctx){
+      if(!rawValue) return null;
+      const trimmed=rawValue.trim();
+      if(!trimmed || /^data:/i.test(trimmed) || /^(mailto:|tel:|about:|#)/i.test(trimmed)) return null;
+      const baseHref=ctx?.baseHref || ctx?.templateInfo?.baseHrefFull || window.location.href;
+      let href=trimmed;
+      if(trimmed.startsWith('//')) href=(window.location.protocol||'https:')+trimmed;
+      let url;
+      try{url=new URL(href, baseHref);}catch(_){return null;}
+      if(url.protocol==='blob:') return null;
+      const assetPrefix=ctx?.assetPrefix||'';
+      const templateInfo=ctx?.templateInfo||null;
+      if(url.origin===window.location.origin){
+        return resolveLocalAssetFromAbsolute(url.href, templateInfo, assetPrefix);
+      }
+      return resolveRemoteAsset(url.href, assetPrefix);
+    }
+
+    function rewriteCssUrlsInText(cssText, ctx, registerAsset){
+      if(!cssText) return {css:cssText, found:false};
+      let found=false;
+      const baseHref=ctx?.baseHref || ctx?.templateInfo?.baseHrefFull || window.location.href;
+      const assetPrefix=ctx?.assetPrefix || '';
+      function wrapUrl(value, original){
+        const trimmed=original.trim();
+        if(trimmed.startsWith('"') || trimmed.startsWith("'")){
+          const quote=trimmed[0];
+          return quote+value+quote;
+        }
+        return value;
+      }
+      let updated=cssText.replace(/url\(([^)]+)\)/gi,(match,inner)=>{
+        const raw=inner.trim();
+        const cleaned=raw.replace(/^['"]|['"]$/g,'');
+        const asset=computeAssetForUrl(cleaned,{baseHref,templateInfo:ctx?.templateInfo,assetPrefix});
+        if(!asset) return match;
+        asset.type=asset.type||detectAssetTypeFromPath(asset.fetchHref);
+        const rec=registerAsset(asset);
+        if(!rec) return match;
+        found=true;
+        return 'url('+wrapUrl(rec.publicPath, raw)+')';
+      });
+      updated=updated.replace(/@import\s+(?:url\()?(["']?)([^"'\)\s]+)\1\)?/gi,(match,_quote,urlValue)=>{
+        const asset=computeAssetForUrl(urlValue,{baseHref,templateInfo:ctx?.templateInfo,assetPrefix});
+        if(!asset) return match;
+        asset.type='style';
+        const rec=registerAsset(asset);
+        if(!rec) return match;
+        found=true;
+        return match.replace(urlValue, rec.publicPath);
+      });
+      return {css:updated, found};
+    }
+
+    function extractCssUrls(cssText){
+      if(!cssText) return [];
+      const set=new Set();
+      let m;
+      const urlRegex=/url\(([^)]+)\)/gi;
+      while((m=urlRegex.exec(cssText))){
+        const raw=(m[1]||'').trim().replace(/^['"]|['"]$/g,'');
+        if(raw && !/^data:/i.test(raw) && !raw.startsWith('#')) set.add(raw);
+      }
+      const importRegex=/@import\s+(?:url\()?(["']?)([^"'\)\s]+)\1\)?/gi;
+      while((m=importRegex.exec(cssText))){
+        const raw=(m[2]||'').trim();
+        if(raw && !/^data:/i.test(raw) && !raw.startsWith('#')) set.add(raw);
+      }
+      return Array.from(set.values());
+    }
+
+    function prepareDocument(html, options={}){
+      const parser=new DOMParser();
+      const doc=parser.parseFromString(html,'text/html');
+      const baseEl=doc.querySelector('base');
+      const baseHref=baseEl ? baseEl.getAttribute('href') : '';
+      if(baseEl) baseEl.remove();
+      const templateInfo=buildTemplateInfo(options.templateFile||'', baseHref);
+      const assetPrefix=normalizeAssetPrefix(options.assetPrefix||'');
+      const assetsMap=new Map();
+
+      function registerAsset(asset){
+        if(!asset || !asset.fetchHref || !asset.zipPath) return null;
+        if(!asset.publicPath && asset.zipPath) asset.publicPath=encodeURI(asset.zipPath);
+        const type=asset.type || detectAssetTypeFromPath(asset.fetchHref||asset.zipPath);
+        const existing=assetsMap.get(asset.fetchHref);
+        if(existing){
+          if(type && !existing.type) existing.type=type;
+          return existing;
+        }
+        const record={
+          fetchHref:asset.fetchHref,
+          zipPath:asset.zipPath,
+          publicPath:asset.publicPath,
+          isRemote:!!asset.isRemote,
+          type:type||'binary',
+          templateInfo:asset.templateInfo||templateInfo,
+          basePrefix:asset.basePrefix||assetPrefix,
+          originalHref:asset.originalHref||asset.fetchHref
+        };
+        assetsMap.set(record.fetchHref, record);
+        return record;
+      }
+
+      const selectors=[
+        {sel:'img[src]',attr:'src',type:'image'},
+        {sel:'script[src]',attr:'src',type:'script'},
+        {sel:'link[rel="stylesheet"][href]',attr:'href',type:'style'},
+        {sel:'link[rel="preload"][href]',attr:'href',type:'style',filter:(el)=>((el.getAttribute('as')||'').toLowerCase()==='style')},
+        {sel:'link[rel="icon"][href]',attr:'href',type:'image'},
+        {sel:'link[rel="shortcut icon"][href]',attr:'href',type:'image'},
+        {sel:'source[src]',attr:'src',type:'media'},
+        {sel:'source[srcset]',attr:'srcset',srcset:true,type:'image'},
+        {sel:'img[srcset]',attr:'srcset',srcset:true,type:'image'}
+      ];
+
+      selectors.forEach(({sel,attr,filter,srcset,type})=>{
+        doc.querySelectorAll(sel).forEach((el)=>{
+          if(filter && !filter(el)) return;
+          const val=el.getAttribute(attr);
+          if(!val) return;
+          if(srcset){
+            const parts=val.split(',');
+            const updated=[];
+            parts.forEach((part)=>{
+              const trimmed=part.trim();
+              if(!trimmed) return;
+              const segs=trimmed.split(/\s+/);
+              const urlPart=segs.shift();
+              const descriptor=segs.join(' ');
+              const asset=computeAssetForUrl(urlPart,{templateInfo,assetPrefix,baseHref:templateInfo.baseHrefFull||window.location.href});
+              if(asset){
+                asset.type=type;
+                const rec=registerAsset(asset);
+                updated.push(rec.publicPath + (descriptor?' '+descriptor:''));
+              }else{
+                updated.push(trimmed);
+              }
+            });
+            if(updated.length) el.setAttribute(attr, updated.join(', '));
+          }else{
+            const asset=computeAssetForUrl(val,{templateInfo,assetPrefix,baseHref:templateInfo.baseHrefFull||window.location.href});
+            if(asset){
+              asset.type=type;
+              const rec=registerAsset(asset);
+              el.setAttribute(attr, rec.publicPath);
+            }
+          }
+        });
+      });
+
+      const cssContext={templateInfo,assetPrefix,baseHref:templateInfo.baseHrefFull||window.location.href};
+      doc.querySelectorAll('style').forEach((styleEl)=>{
+        const original=styleEl.textContent;
+        const result=rewriteCssUrlsInText(original, cssContext, registerAsset);
+        if(result.found) styleEl.textContent=result.css;
+      });
+      doc.querySelectorAll('[style]').forEach((el)=>{
+        const original=el.getAttribute('style');
+        const result=rewriteCssUrlsInText(original, cssContext, registerAsset);
+        if(result.found) el.setAttribute('style', result.css);
+      });
+
+      doc.querySelectorAll('[data-editor-script-id]').forEach((el)=>el.removeAttribute('data-editor-script-id'));
+      doc.querySelectorAll('[data-editor-original-src]').forEach((el)=>el.removeAttribute('data-editor-original-src'));
+      doc.querySelectorAll('[contenteditable]').forEach((el)=>el.removeAttribute('contenteditable'));
+      doc.querySelectorAll('.selected-elem').forEach((el)=>el.classList.remove('selected-elem'));
+
+      const preparedHtml='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+      return {
+        html:preparedHtml,
+        assets:Array.from(assetsMap.values()),
+        templateInfo
+      };
+    }
+
+    function createSingleExport(){
+      const templateFile=localStorage.getItem('lastTemplateFile')||'';
+      return prepareDocument(getRawHtml(), {templateFile});
+    }
+
+    let singleExportCache=null;
+    function getSingleExport(){
+      if(!singleExportCache){
+        singleExportCache=createSingleExport();
+      }
+      return singleExportCache;
+    }
+
+    function ensureFont(doc){
+      if(!doc.getElementById('interFont')){
+        const l=doc.createElement('link');
+        l.rel='stylesheet';
+        l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap';
+        l.id='interFont';
+        doc.head.appendChild(l);
+      }
+    }
+
+    function metaFromDoc(doc){
+      try{
+        const html=doc.documentElement.outerHTML;
+        const bytes=new Blob([html]).size;
+        document.getElementById('metaSize').textContent='Approximate size: '+(bytes/1024).toFixed(1)+' KB';
+        const nodes=doc.querySelectorAll('*').length;
+        document.getElementById('metaNodes').textContent='Elements: '+nodes;
+        const imgs=doc.querySelectorAll('img').length;
+        document.getElementById('metaImages').textContent='Images: '+imgs;
+        const last=localStorage.getItem('lastTemplateFile');
+        if(last){
+          document.getElementById('metaTemplate').textContent='Template: '+last;
+        }else{
+          const t=doc.querySelector('title');
+          if(t) document.getElementById('metaTemplate').textContent='Title: '+t.textContent.trim();
+        }
+      }catch(e){}
+    }
+
+    // Progress helpers
+    const overlay=document.getElementById('progressOverlay');
+    const progBar=document.getElementById('progBar');
+    const progMsg=document.getElementById('progMsg');
+    const progTitle=document.getElementById('progTitle');
+    function showProgress(title){
+      progTitle.textContent=title||'Processing';
+      progBar.style.width='0%';
+      progMsg.textContent='Preparing...';
+      overlay.style.display='flex';
+    }
+    function updateProgress(p,msg){
+      progBar.style.width=Math.min(100,Math.max(0,p))+'%';
+      if(msg) progMsg.textContent=msg;
+    }
+    function hideProgress(){overlay.style.display='none';}
+
+    function finish(msg){
+      document.getElementById('footStatus').textContent=msg||'All set';
+      setTimeout(()=>{document.getElementById('footStatus').textContent='Ready';},4000);
+    }
+    function warn(msg){
+      document.getElementById('footWarn').textContent=msg;
+      setTimeout(()=>{document.getElementById('footWarn').textContent='';},6000);
+    }
+
+    async function fetchAssetContent(asset){
+      try{
+        const opts=asset.isRemote ? {cache:'no-cache',mode:'cors'} : {cache:'no-cache'};
+        const response=await fetch(asset.fetchHref, opts);
+        if(!response.ok) return null;
+        const type=asset.type || detectAssetTypeFromPath(asset.fetchHref);
+        if(type==='style' || /\.css($|\?)/i.test(asset.fetchHref)){
+          return await response.text();
+        }
+        if(type==='script' || /\.js($|\?)/i.test(asset.fetchHref) || (type==='image' && /\.svg($|\?)/i.test(asset.fetchHref))){
+          return await response.text();
+        }
+        return await response.blob();
+      }catch(_){
+        return null;
+      }
+    }
+
+    function collectCssDependencies(asset, cssText, seen, assets){
+      const refs=extractCssUrls(cssText);
+      if(!refs.length) return;
+      const ctx={baseHref:asset.fetchHref, templateInfo:asset.templateInfo, assetPrefix:asset.basePrefix};
+      refs.forEach((ref)=>{
+        const dep=computeAssetForUrl(ref, ctx);
+        if(!dep) return;
+        dep.type=dep.type||detectAssetTypeFromPath(dep.fetchHref||dep.zipPath);
+        if(seen.has(dep.fetchHref)) return;
+        seen.set(dep.fetchHref, dep);
+        assets.push(dep);
+      });
+    }
+
+    async function bundleAssetsIntoZip(prepared, zip, progressCb){
+      const assets=[...prepared.assets];
+      const seen=new Map();
+      assets.forEach((asset)=>seen.set(asset.fetchHref, asset));
+      const downloaded=[];
+      const missing=[];
+      let processed=0;
+      for(let i=0;i<assets.length;i++){
+        const asset=assets[i];
+        const data=await fetchAssetContent(asset);
+        processed++;
+        if(data===null){
+          missing.push(asset.fetchHref);
+        }else if(typeof data==='string'){
+          zip.file(asset.zipPath, data);
+          downloaded.push(asset);
+          if(asset.type==='style'){
+            collectCssDependencies(asset, data, seen, assets);
+          }
+        }else{
+          zip.file(asset.zipPath, data);
+          downloaded.push(asset);
+        }
+        if(progressCb) progressCb(processed, assets.length);
+      }
+      return {downloaded, missing};
+    }
+
+    function uniqueList(list){
+      return Array.from(new Set(list));
+    }
+
+    function buildSingleReadme(prepared, downloaded, missing){
+      const missed=uniqueList(missing);
+      const remoteCount=downloaded.filter((a)=>a.isRemote).length;
+      const fontCount=downloaded.filter((a)=>a.type==='font').length;
+      const lines=[
+        'Static Template Export',
+        'Template: '+(prepared.templateInfo.templateFile||'Unknown'),
+        'HTML files: 1',
+        'Assets saved: '+downloaded.length,
+        'Remote assets saved: '+remoteCount,
+        'Font files saved: '+fontCount,
+        'Generated: '+new Date().toLocaleString('en-US'),
+        '',
+        'This bundle contains index.html plus all downloaded local and remote assets.',
+        'To use offline, extract the archive and open index.html in any browser.'
+      ];
+      if(missed.length){
+        lines.push('', 'Assets not downloaded (require internet or direct access):');
+        missed.forEach((href)=>lines.push(' - '+href));
+      }
+      return lines.join('\n');
+    }
+
+    function buildMultiReadme(bundle, stats){
+      const missed=uniqueList(stats.missing||[]);
+      const lines=[
+        'Static Multi-Page Export',
+        'Pages: '+bundle.pages.length,
+        'Assets saved: '+stats.downloaded,
+        'Remote assets saved: '+stats.remote,
+        'Font files saved: '+stats.fonts,
+        'Generated: '+new Date(bundle.created||Date.now()).toLocaleString('en-US'),
+        '',
+        'Assets for each page are stored under assets/<page-slug>/.',
+        'index.html is the chosen home page (when available); the rest sit alongside it.'
+      ];
+      if(missed.length){
+        lines.push('', 'Assets not downloaded:');
+        missed.forEach((href)=>lines.push(' - '+href));
+      }
+      return lines.join('\n');
+    }
+
+    // Download Image (full height)
+    document.getElementById('downloadImg').onclick=async()=>{
+      try{
+        showProgress('Generating image');
+        const doc=frame.contentDocument;
+        await new Promise((r)=>setTimeout(r,60));
+        updateProgress(20,'Rendering...');
+        const canvas=await html2canvas(doc.body,{scale:2,useCORS:true,backgroundColor:doc.body.style.background||'#ffffff'});
+        updateProgress(80,'Saving...');
+        canvas.toBlob((b)=>{
+          saveAs(b,'template.png');
+          updateProgress(100,'Complete');
+          setTimeout(()=>{hideProgress();finish('Image ready');},500);
+        });
+      }catch(e){
+        hideProgress();
+        warn('Image export failed');
+      }
+    };
+
+    // PDF (multi-page)
+    document.getElementById('downloadPdf').onclick=async()=>{
+      try{
+        showProgress('Generating PDF');
+        const doc=frame.contentDocument;
+        await new Promise((r)=>setTimeout(r,30));
+        updateProgress(15,'Rendering canvas');
+        const opt={
+          margin:0,
+          filename:'template.pdf',
+          image:{type:'jpeg',quality:0.96},
+          html2canvas:{scale:2,useCORS:true},
+          jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+          pagebreak:{mode:['css','legacy']}
+        };
+        updateProgress(40,'Building PDF');
+        await html2pdf().set(opt).from(doc.body).save();
+        updateProgress(100,'Finished');
+        setTimeout(()=>{hideProgress();finish('PDF ready');},600);
+      }catch(e){
+        hideProgress();
+        warn('PDF export failed');
+      }
+    };
+
+    // ZIP (single page)
+    document.getElementById('downloadZip').onclick=async()=>{
+      try{
+        showProgress('Preparing ZIP');
+        const prepared=getSingleExport();
+        const zip=new JSZip();
+        zip.file('index.html', prepared.html);
+        const {downloaded, missing}=await bundleAssetsIntoZip(prepared, zip, (done,total)=>{
+          const size=Math.max(total,1);
+          const pct=15+Math.round((done/size)*60);
+          updateProgress(Math.min(80,pct),'File '+done+'/'+total);
+        });
+        zip.file('README.txt', buildSingleReadme(prepared, downloaded, missing));
+        updateProgress(90,'Compressing');
+        const blob=await zip.generateAsync({type:'blob'});
+        saveAs(blob,'template-project.zip');
+        updateProgress(100,'Complete');
+        setTimeout(()=>{
+          hideProgress();
+          finish('ZIP ready');
+          if(missing.length) warn('Some assets were not downloaded.');
+        },500);
+      }catch(e){
+        hideProgress();
+        warn('ZIP export failed');
+      }
+    };
+
+    // ZIP multi-page
+    (function(){
+      const btn=document.getElementById('downloadZipMulti');
+      const bundle=getBundle();
+      if(!(bundle && bundle.pages && bundle.pages.length>1)) return;
+      btn.style.display='inline-flex';
+      btn.onclick=async()=>{
+        try{
+          showProgress('Preparing multi-page ZIP');
+          const zip=new JSZip();
+          const missingSet=new Set();
+          let downloadedCount=0;
+          let remoteCount=0;
+          let fontCount=0;
+          for(let idx=0; idx<bundle.pages.length; idx++){
+            const page=bundle.pages[idx];
+            const fileName=page.fileName||('page'+(idx+1)+'.html');
+            const slug=(fileName.replace(/\.html$/,'')||('page-'+(idx+1))).replace(/[^\w\-]+/g,'-')||('page-'+(idx+1));
+            const prepared=prepareDocument(page.html,{templateFile:page.templateFile||'',assetPrefix:'assets/'+slug+'/'});
+            zip.file(fileName, prepared.html);
+            const result=await bundleAssetsIntoZip(prepared, zip, (done,total)=>{
+              const size=Math.max(total,1);
+              const fraction=done/size;
+              const pct=10+Math.round(((idx+fraction)/bundle.pages.length)*70);
+              updateProgress(Math.min(85,pct),'Page '+(idx+1)+'/'+bundle.pages.length);
+            });
+            downloadedCount+=result.downloaded.length;
+            remoteCount+=result.downloaded.filter((a)=>a.isRemote).length;
+            fontCount+=result.downloaded.filter((a)=>a.type==='font').length;
+            result.missing.forEach((href)=>missingSet.add(href));
+          }
+          const stats={
+            downloaded:downloadedCount,
+            remote:remoteCount,
+            fonts:fontCount,
+            missing:Array.from(missingSet.values())
+          };
+          zip.file('README.txt', buildMultiReadme(bundle, stats));
+          updateProgress(92,'Compressing');
+          const blob=await zip.generateAsync({type:'blob'});
+          saveAs(blob,'multi-page-site.zip');
+          updateProgress(100,'Complete');
+          setTimeout(()=>{
+            hideProgress();
+            finish('Multi-page ZIP ready');
+            if(stats.missing.length) warn('Some page assets were not downloaded.');
+          },600);
+        }catch(e){
+          hideProgress();
+          warn('Multi-page ZIP failed');
+        }
+      };
+    })();
+
+    document.getElementById('downloadHtml').onclick=()=>{
+      try{
+        const prepared=getSingleExport();
+        const blob=new Blob([prepared.html],{type:'text/html'});
+        saveAs(blob,'template.html');
+        finish('HTML saved');
+      }catch(e){
+        warn('HTML export failed');
+      }
+    };
+
+    document.getElementById('copyClipboard').onclick=()=>{
+      const prepared=getSingleExport();
+      navigator.clipboard.writeText(prepared.html).then(()=>{
+        const btn=document.getElementById('copyClipboard');
+        const old=btn.innerHTML;
+        btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';
+        finish('Copied');
+        setTimeout(()=>{btn.innerHTML=old;},1800);
+      }).catch(()=>warn('Clipboard access denied'));
+    };
+
+    document.getElementById('openProject').onclick=()=>{
+      try{
+        const prepared=getSingleExport();
+        const blob=new Blob([prepared.html],{type:'text/html'});
+        const url=URL.createObjectURL(blob);
+        window.open(url,'_blank');
+        setTimeout(()=>URL.revokeObjectURL(url),20000);
+        finish('Opened in new tab');
+      }catch(e){
+        warn('Failed to open preview');
+      }
+    };
+  </script>
+</body>
+</html>

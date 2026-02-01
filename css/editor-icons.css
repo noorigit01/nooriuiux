@@ -1,0 +1,12 @@
+.icon-lib-wrap{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:.6rem .7rem;max-height:360px}
+.icon-lib-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.icon-lib-head select,.icon-lib-head input{font:inherit;font-size:.62rem;padding:.4rem .55rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-alt);color:var(--text);min-width:120px}
+.icon-lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:.4rem;overflow:auto;padding:.25rem;scrollbar-width:thin;scrollbar-color:rgba(var(--accent-rgb),.55) transparent;flex:1}
+.icon-lib-grid::-webkit-scrollbar{width:8px}
+.icon-lib-grid::-webkit-scrollbar-track{background:transparent}
+.icon-lib-grid::-webkit-scrollbar-thumb{background:rgba(var(--accent-rgb),.5);border-radius:6px}
+.icon-pick-btn{position:relative;display:flex;align-items:center;justify-content:center;height:46px;background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;cursor:pointer;color:var(--accent);font-size:1rem;transition:.25s}
+.icon-pick-btn:hover,.icon-pick-btn.active{background:var(--accent);color:#fff;border-color:rgba(var(--accent-rgb),.6);box-shadow:0 6px 20px -6px rgba(var(--accent-rgb),.55)}
+.icon-pick-btn small{position:absolute;bottom:4px;left:4px;font-size:.45rem;opacity:.7;pointer-events:none}
+.icon-category-label{font-size:.58rem;font-weight:700;color:var(--accent);letter-spacing:.4px;margin-top:.3rem}
+.icon-lib-empty{font-size:.6rem;color:var(--muted);text-align:center;padding:.8rem 0}

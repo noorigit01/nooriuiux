@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Template Gallery | Choose a Template</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="InShot_۲۰۲۵۱۲۰۵_۲۱۴۲۲۵۸۰۴.jpg" sizes="any" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="description" content="Browse responsive static templates ready for quick editing inside the builder." />
+  <style>
+    :root{--accent:#0b5ed7;--accent-rgb:11,94,215;--accent-weak:#7fb7ff;--bg:#05070d;--bg-alt:#0d1524;--bg-soft:#111d30;--text:#f4f7fa;--muted:#a6b6c8;--border:rgba(255,255,255,.05);--radius:18px;--shadow:0 22px 60px -20px rgba(0,0,0,.7);--focus:0 0 0 3px rgba(11,94,215,.35);--page-max:1240px;--page-pad:clamp(.8rem,3vw,1.6rem)}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:'Inter','Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,rgba(19,34,56,.72),rgba(5,7,13,.95));color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+    h1{margin:.2rem 0 .4rem 0;font-size:clamp(1.35rem,2.6vw,2.05rem);letter-spacing:.5px;line-height:1.25;background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{margin:0;color:var(--muted);font-size:.92rem;line-height:1.9;max-width:760px}
+    header{width:min(100%,var(--page-max));margin:0 auto;padding:1.2rem var(--page-pad) .8rem;display:flex;flex-direction:column;gap:1.6rem}
+    .top-bar{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+    .skip-link{position:fixed;top:-120px;left:1.4rem;background:rgba(12,22,36,.92);color:var(--text);padding:.65rem 1.25rem;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;z-index:2200;transition:top .25s ease,box-shadow .25s ease,background .25s ease;border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 42px -18px rgba(0,0,0,.65)}
+    .skip-link:focus{top:1.4rem;outline:none;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.35);background:rgba(18,32,52,.95)}
+    .brand-link{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;color:var(--text);font-size:.92rem;background:rgba(13,23,38,.9);padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.06);box-shadow:0 16px 36px -18px rgba(0,0,0,.6);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,color .25s ease}
+    .brand-link img{width:32px;height:32px;border-radius:14px;object-fit:cover;box-shadow:0 12px 26px -16px rgba(var(--accent-rgb),.6)}
+    .brand-link:hover,.brand-link:focus{transform:translateY(-3px);box-shadow:0 18px 42px -16px rgba(var(--accent-rgb),.55);border-color:rgba(var(--accent-rgb),.4);color:#fff}
+  .filter-toolbar{position:sticky;top:.35rem;z-index:1200;display:flex;align-items:center;justify-content:space-between;gap:.9rem;background:rgba(13,21,36,.78);backdrop-filter:blur(14px);padding:.65rem .85rem;border-radius:18px;border:1px solid rgba(255,255,255,.05);box-shadow:var(--shadow);width:100%;box-sizing:border-box}
+  .filter-toolbar .ft-left,.filter-toolbar .ft-right{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+  .sort-select{appearance:none;background:rgba(12,20,33,.9);border:1px solid rgba(255,255,255,.05);padding:.6rem 1rem;font:inherit;font-size:.68rem;font-weight:600;border-radius:14px;min-width:180px;cursor:pointer;color:var(--text);letter-spacing:.32px}
+    .search-box{position:relative}
+    .search-box input{width:280px;max-width:100%;padding:.65rem 1rem .65rem 2.5rem;border:1px solid rgba(255,255,255,.05);background:rgba(12,20,33,.9);border-radius:14px;font:inherit;color:var(--text);transition:.2s}
+    .search-box input:focus{outline:none;box-shadow:var(--focus);background:rgba(18,32,50,.95)}
+    .search-box i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--accent);opacity:.9;font-size:.95rem}
+    .stats-bar{display:flex;align-items:center;gap:.85rem;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:.8rem;flex-wrap:wrap}
+    .pill{background:rgba(12,20,33,.85);border:1px solid rgba(255,255,255,.05);padding:.45rem .9rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem}
+    .pill i{color:var(--accent)}
+    .pill-accent{background:rgba(var(--accent-rgb),.16);color:var(--accent);border-color:rgba(var(--accent-rgb),.35)}
+    .gallery-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:1.4rem}
+    .highlight-card{position:relative;background:rgba(13,22,34,.9);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:1.05rem 1.2rem;display:flex;align-items:flex-start;gap:.75rem;box-shadow:var(--shadow);transition:.3s}
+    .highlight-card:hover,.highlight-card:focus-within{border-color:rgba(var(--accent-rgb),.35);transform:translateY(-4px)}
+    .highlight-card i{color:var(--accent);font-size:1.2rem;margin-top:.1rem}
+    .highlight-card h3{margin:0;font-size:.85rem;font-weight:800;color:var(--text)}
+    .highlight-card p{margin:.35rem 0 0;font-size:.72rem;color:var(--muted);line-height:1.7}
+    .highlight-card span{color:var(--accent);font-weight:800}
+    main{flex:1;width:min(100%,var(--page-max));margin:0 auto;padding:0 var(--page-pad) 3.2rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem;margin-top:1.45rem}
+  .reveal-on-scroll{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+  .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0) scale(1)}
+  .grid.list-mode{display:flex;flex-direction:column;gap:.75rem}
+  .card{position:relative;background:rgba(13,23,38,.92);border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:1.15rem 1.15rem 1.25rem 1.15rem;display:flex;flex-direction:column;gap:.7rem;cursor:pointer;min-height:190px;overflow:hidden;transition:.35s;isolation:isolate;box-shadow:0 16px 40px -18px rgba(0,0,0,.6)}
+  .grid.list-mode .card{flex-direction:row;align-items:flex-start;min-height:auto;padding:.8rem 1rem;gap:1.1rem}
+    .card:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,0));mix-blend-mode:overlay;opacity:.32;pointer-events:none}
+    [data-theme='dark'] .card:before{background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+    .card:hover,.card:focus-within{transform:translateY(-7px);box-shadow:0 22px 52px -14px rgba(var(--accent-rgb),.55);border-color:rgba(var(--accent-rgb),.5)}
+    .card .choose{position:absolute;top:.7rem;right:.7rem;background:var(--accent);color:#fff;padding:.35rem .6rem;border-radius:10px;font-size:.63rem;font-weight:700;letter-spacing:.4px;opacity:0;transform:translateY(-6px);transition:.25s;box-shadow:0 6px 20px -6px rgba(var(--accent-rgb),.6)}
+    .card:hover .choose,.card:focus-within .choose{opacity:1;transform:translateY(0)}
+  .card-section{display:flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .card-section span{background:rgba(14,27,44,.75);padding:.25rem .7rem;border-radius:999px;color:var(--accent);font-size:.64rem;font-weight:800;letter-spacing:.32px;border:1px solid rgba(var(--accent-rgb),.18)}
+  .card-section i{color:var(--accent);font-size:.9rem}
+  .card h2{margin:0;font-size:.9rem;font-weight:800;display:flex;align-items:center;gap:.45rem;line-height:1.4;letter-spacing:.2px}
+    .card h2 i{color:var(--accent);font-size:.95rem}
+  .card p{margin:0;font-size:.72rem;color:var(--muted);line-height:1.65}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+  .tag{background:rgba(14,25,40,.75);color:var(--accent);padding:.25rem .6rem;font-size:.56rem;font-weight:700;border-radius:10px;border:1px solid rgba(var(--accent-rgb),.18);letter-spacing:.48px}
+    [data-theme='dark'] .tag{background:rgba(18,32,52,.78);color:var(--accent)}
+  .status-soon{position:absolute;top:.65rem;left:.65rem;background:linear-gradient(135deg,#ff9800,#ffb74d);color:#fff;padding:.28rem .55rem;font-size:.53rem;font-weight:800;border-radius:10px;letter-spacing:.5px;box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
+  .card[data-soon='true']{opacity:.85}
+  .card-actions{display:flex;align-items:center;gap:.45rem;margin-top:.35rem}
+  .grid.list-mode .card-actions{margin-top:0;margin-left:auto}
+  .open-btn,.preview-btn{background:var(--accent);color:#fff;border:none;padding:.45rem .75rem;border-radius:12px;font-size:.58rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;letter-spacing:.42px;transition:.25s}
+  .open-btn.alt,.preview-btn.alt{background:rgba(14,25,40,.85);color:var(--text);border:1px solid rgba(255,255,255,.06)}
+  .open-btn:hover,.preview-btn:hover{box-shadow:0 12px 30px -10px rgba(var(--accent-rgb),.55);transform:translateY(-3px)}
+  .grid.list-mode .card h2{font-size:.85rem}
+  .grid.list-mode .card{border-radius:12px}
+  .empty em{font-style:normal;color:var(--accent);font-weight:700}
+    .empty{margin:3.2rem auto;font-size:.95rem;color:var(--muted);text-align:center}
+    mark{background:rgba(var(--accent-rgb),.18);color:inherit;padding:0 .15rem;border-radius:4px}
+    footer{width:100%;padding:1.4rem 1.2rem;text-align:center;font-size:.7rem;color:var(--muted);background:rgba(12,20,32,.82);border-top:1px solid rgba(255,255,255,.04);margin-top:2.2rem}
+    .recent-chip{display:none;align-items:center;gap:.45rem;background:var(--bg-alt);border:1px solid var(--border);padding:.4rem .7rem;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.4px;margin-left:.4rem}
+    .recent-chip i{color:var(--accent);font-size:.75rem}
+    @media (max-width:830px){.grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.search-box input{width:100%}.top-bar{gap:.6rem}header{padding:1rem var(--page-pad) .5rem}.filter-toolbar{flex-direction:column;align-items:flex-start;gap:.7rem}.filter-toolbar .ft-right{width:100%;justify-content:flex-start}.sort-select{width:100%}.gallery-highlights{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+    @media (max-width:520px){.filter-toolbar{align-items:stretch}.filter-toolbar .ft-left,.filter-toolbar .ft-right{width:100%}}
+    @media (prefers-reduced-motion:reduce){.card,.cat-btn,.brand-link,.theme-toggle{transition:none!important;animation:none!important}}
+  /* Shared toast/offline (mirrors welcome) */
+  .toast-host{position:fixed;bottom:1.2rem;left:1.2rem;display:flex;flex-direction:column;gap:.6rem;z-index:4000;pointer-events:none}
+  .toast{background:var(--panel,#fff);border:1px solid var(--border);padding:.6rem 1rem;font-size:.7rem;font-weight:700;border-radius:14px;box-shadow:0 8px 28px -12px rgba(var(--accent-rgb),.4);opacity:0;transform:translateY(8px) scale(.96);transition:.35s}
+  .toast.show{opacity:1;transform:translateY(0) scale(1)}
+  .toast.t-success{color:#0f5132;border-color:rgba(16,185,129,.4);background:linear-gradient(145deg,#d1fae5,#ffffff)}
+  [data-theme='dark'] .toast.t-success{color:#d1fae5;background:linear-gradient(145deg,#064e3b,#0d3d2f)}
+  .toast.t-error{color:#a30000;border-color:rgba(220,38,38,.5);background:linear-gradient(145deg,#fee2e2,#ffffff)}
+  [data-theme='dark'] .toast.t-error{color:#fecaca;background:linear-gradient(145deg,#7f1d1d,#431313)}
+  .offline-bar{position:fixed;top:-44px;left:50%;transform:translateX(-50%);background:#ff4141;color:#fff;padding:.55rem 1.2rem;font-size:.7rem;font-weight:800;letter-spacing:.5px;border-radius:0 0 14px 14px;box-shadow:0 8px 28px -12px rgba(0,0,0,.45);z-index:3900;transition:.4s}
+  .offline-bar.show{top:0}
+  /* Embed (iframe) minimal mode */
+  body.embed header>div:first-child .brand-link{display:none}
+  body.embed .filter-panel{border:none;background:transparent;padding:.3rem 0}
+  body.embed .top-bar{display:none}
+  body.embed footer{display:none}
+  body.embed .cats-row{margin-top:.3rem}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span class="bar"></span></div>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="top-bar">
+      <a href="welcome.html" class="brand-link" aria-label="Open welcome page"><img src="InShot_۲۰۲۵۱۲۰۵_۲۱۴۲۲۵۸۰۴.jpg" alt="Noori logo" loading="lazy" /><span>Noori Builder</span></a>
+      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+        <div class="recent-chip" id="recentChip" title="Last opened template"><i class="fa-solid fa-clock-rotate-left"></i><span id="recentName">N/A</span></div>
+      </div>
+    </div>
+    <div>
+      <h1><i class="fa-solid fa-layer-group" aria-hidden="true" style="margin-right:.45rem"></i> Responsive Template Gallery</h1>
+      <p class="subtitle">Choose a template to open it in the editor. Use search or categories to find a close starting point. Every layout is fully customizable.</p>
+      <div class="filter-toolbar" role="region" aria-label="Filter toolbar">
+        <div class="ft-left">
+          <div class="search-box">
+            <i class="fa fa-search"></i>
+            <input id="searchInput" type="text" placeholder="Search templates" aria-label="Search" autocomplete="off" />
+          </div>
+        </div>
+        <div class="ft-right">
+          <select id="catSelect" class="sort-select" aria-label="Category">
+            <option value="All">All categories</option>
+            <option value="Personal & Resume">Personal & Resume</option>
+            <option value="Business & Corporate">Business & Corporate</option>
+            <option value="Storefront">Storefront</option>
+            <option value="Blog & Magazine">Blog & Magazine</option>
+            <option value="Portfolio & Gallery">Portfolio & Gallery</option>
+            <option value="Education">Education</option>
+            <option value="Event & Conference">Event & Conference</option>
+            <option value="Landing & Product">Landing & Product</option>
+            <option value="Profile & Contact">Profile & Contact</option>
+            <option value="Travel">Travel</option>
+            <option value="Entertainment">Entertainment</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-bar" id="statsBar"></div>
+      <div class="gallery-highlights" aria-label="Template collection highlights">
+        <article class="highlight-card">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <div>
+            <h3>Total templates</h3>
+            <p><span id="highlightTotal">0</span> ready-made responsive layouts.</p>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <i class="fa-solid fa-swatchbook" aria-hidden="true"></i>
+          <div>
+            <h3>Category coverage</h3>
+            <p><span id="highlightCategories">0</span> categories tailored for different projects.</p>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <div>
+            <h3>Jump right in</h3>
+            <p>Open any card to load the template directly inside the editor.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="grid reveal-on-scroll" id="templatesGrid" aria-live="polite" aria-busy="false"></div>
+  </main>
+  <footer>Total templates: <span id="totalCount">0</span> | Static Builder | <span data-year></span></footer>
+  <script src="js/app-core.js"></script>
+  <script>
+  // Scroll progress logic
+  (function(){
+    const bar=document.querySelector('.scroll-progress .bar');
+    if(!bar) return; const html=document.documentElement, doc=document;
+    function update(){ const h=html.scrollHeight - html.clientHeight; const p=h>0 ? (html.scrollTop||doc.body.scrollTop)/h : 0; bar.style.width=(p*100).toFixed(2)+'%'; }
+    update(); window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update);
+  })();
+  // Debounce for search input
+  function debounce(fn,ms){let t;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);}}
+  const debouncedFilter = debounce(()=>{filterAndRender();}, 200);
+  const embedMode = location.hash.includes('embed=1');
+  // Detect embed mode (#embed=1) to simplify UI
+  if(embedMode){ document.body.classList.add('embed'); }
+  // ---------- Data & icons ----------
+  const categoryIcons = {
+    "All": "fa-solid fa-border-all",
+    "Personal & Resume": "fa-solid fa-user",
+    "Business & Corporate": "fa-solid fa-building",
+    "Storefront": "fa-solid fa-store",
+    "Education": "fa-solid fa-graduation-cap",
+    "Blog & Magazine": "fa-solid fa-blog",
+    "Event & Conference": "fa-solid fa-calendar-days",
+    "Portfolio & Gallery": "fa-solid fa-images",
+    "Landing & Product": "fa-solid fa-box-open",
+    "Profile & Contact": "fa-solid fa-id-card",
+    "Travel": "fa-solid fa-map-location-dot",
+    "Entertainment": "fa-solid fa-gamepad"
+  };
+  const templates = [
+    {section:'Personal & Resume', name:'Minimal Portfolio', file:'file (1)/index.html', desc:'Single-page resume with smooth scrolling, skill counters, and project gallery.'},
+    {section:'Business & Corporate', name:'Modern Service Company', file:'file (2)/index.html', desc:'Showcase services, growth stats, and a contact form for professional teams.'},
+    {section:'Business & Corporate', name:'Innovative Startup', file:'file (12)/index.html', desc:'Animated startup landing with pricing plans and product team spotlight.'},
+    {section:'Landing & Product', name:'Modern Coffee Shop', file:'file (4)/index.html', desc:'Restaurant landing with featured menu, quick reservation, and testimonial slider.'},
+    {section:'Portfolio & Gallery', name:'Freelancer Portfolio', file:'file (6)/index.html', desc:'Personal template with slide-in navigation, skills overview, and mini blog.'},
+    {section:'Event & Conference', name:'Dynamic Event Landing', file:'file (7)/index.html', desc:'Multi-section event page with schedule, speakers, and fast registration.'},
+    {section:'Landing & Product', name:'Dine Out Restaurant', file:'file (8)/index.html', desc:'Restaurant showcase with menu highlights, food gallery, and reservation form.'},
+    {section:'Education', name:'Online Academy', file:'file (9)/index.html', desc:'Education landing featuring instructors, courses, and enrollment call-to-action.'},
+    {section:'Storefront', name:'Fashion Storefront', file:'file (10)/index.html', desc:'Fashion retail layout with hero slider, product categories, and dark mode.'},
+    {section:'Storefront', name:'Home Appliance Store', file:'file (11)/index.html', desc:'Responsive store with featured products and mobile-friendly navigation.'}
+  ];
+
+  const BASE_TAGS = ['Static','Responsive','Editable','Optimized','SEO'];
+  function deriveTags(t){
+    const tags=['Static','Responsive','Editable'];
+    const section=t.section||'';
+    const name=t.name||'';
+    if(section==='Personal & Resume' || /Resume|Portfolio|Showcase/i.test(name)) tags.push('Personal');
+    if(section==='Portfolio & Gallery') tags.push('Portfolio');
+    if(section==='Business & Corporate') tags.push('Business');
+    if(section==='Storefront') tags.push('Commerce','Store');
+    if(section==='Landing & Product') tags.push('Landing');
+    if(section==='Event & Conference') tags.push('Event');
+    if(section==='Education') tags.push('Learning');
+    if(section==='Travel') tags.push('Travel');
+    if(section==='Entertainment') tags.push('Entertainment');
+    if(/Game/i.test(name)) tags.push('Interactive');
+    if(['Business & Corporate','Storefront','Landing & Product','Portfolio & Gallery','Personal & Resume'].includes(section)){
+      tags.push('SEO','Optimized');
+    }
+    if(t.status==='soon') tags.push('Coming Soon');
+    return Array.from(new Set(tags));
+  }
+  const totalCountEl = document.getElementById('totalCount');
+  const numberFormatter = new Intl.NumberFormat('en-US');
+  const formatNumber = (value)=>numberFormatter.format(value);
+  totalCountEl.textContent = formatNumber(templates.length);
+  (function updateHighlights(){
+    const totalEl=document.getElementById('highlightTotal');
+    const catsEl=document.getElementById('highlightCategories');
+    if(totalEl){ totalEl.textContent = formatNumber(templates.length); }
+    if(catsEl){ const uniqueCats=new Set(templates.map(t=>t.section)); catsEl.textContent = formatNumber(uniqueCats.size); }
+  })();
+  document.documentElement.setAttribute('data-theme', 'dark');
+
+  (function(){
+    try{
+      const key=localStorage.getItem('lastTemplateFile');
+      if(!key) return;
+      const chip=document.getElementById('recentChip');
+      const span=document.getElementById('recentName');
+      if(!chip || !span) return;
+      const entry=templates.find(t=>t.file===key);
+      const fallback=key.replace(/\/index\.html$/,'').replace(/\.html$/,'');
+      span.textContent=entry?entry.name:fallback;
+      chip.style.display='inline-flex';
+      chip.addEventListener('click',()=>{window.location.href='editor.html?template='+encodeURIComponent(key);});
+    }catch(e){}
+  })();
+
+  const gridEl = document.getElementById('templatesGrid');
+  const statsBar = document.getElementById('statsBar');
+  const searchInput = document.getElementById('searchInput');
+  const catSelect = document.getElementById('catSelect');
+
+  let selectedCategory = 'All';
+  let searchQuery = '';
+
+  function highlight(text, query){
+    if(!query) return text;
+    const safe = query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re = new RegExp(`(${safe})`,'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  }
+  function filterAndRender(){
+    let filtered = templates.filter(t => {
+      if(selectedCategory !== 'All' && t.section !== selectedCategory) return false;
+      if(searchQuery){
+        const safe = searchQuery.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        const re = new RegExp(safe,'i');
+        if(!(re.test(t.name) || re.test(t.section) || re.test(t.desc||''))) return false;
+      }
+      return true;
+    });
+    renderTemplates(filtered, searchQuery);
+  }
+
+  function renderTemplates(cards, query){
+    gridEl.innerHTML='';
+    if(!cards.length){
+      gridEl.innerHTML = `<div class="empty">No templates match the current filters.</div>`;
+      const emptyPills=[`<span class='pill'><i class='fa-solid fa-layer-group'></i> Category: ${selectedCategory}</span>`];
+      if(query) emptyPills.push(`<span class='pill pill-accent'><i class='fa-solid fa-highlighter'></i> Search: ${query}</span>`);
+      statsBar.innerHTML = emptyPills.join('');
+      return;
+    }
+    const frag=document.createDocumentFragment();
+    cards.forEach(c=>{
+      const card=document.createElement('div');
+      card.className='card';
+      card.tabIndex=0;
+      card.setAttribute('role','group');
+      card.setAttribute('aria-label', 'Select template '+c.name);
+      const tags = deriveTags(c);
+      const tagHtml = tags.map(t=>`<span class='tag'>${t}</span>`).join('');
+      const icon = categoryIcons[c.section] || categoryIcons['All'];
+      const highlightedName = highlight(c.name,query);
+      const highlightedDesc = highlight(c.desc||'',query);
+      const highlightedCategory = highlight(c.section,query);
+      card.innerHTML = `<div class="choose">Select</div><div class="card-section"><i class='${icon}'></i><span>${highlightedCategory}</span></div><h2><i class='fa-solid fa-file-code'></i>${highlightedName}</h2><p>${highlightedDesc}</p><div class="tags">${tagHtml}</div><div class="card-actions"></div>`;
+      const actions = card.querySelector('.card-actions');
+      const openBtn = document.createElement('button');
+      openBtn.className='open-btn'; openBtn.innerHTML='<i class="fa fa-play"></i><span>Open in editor</span>';
+      const previewBtn = document.createElement('button');
+      previewBtn.className='preview-btn alt'; previewBtn.innerHTML='<i class="fa fa-eye"></i><span>Preview</span>';
+
+      function goToEditor(){
+        if(embedMode){
+          parent.postMessage({type:'mp_select_template',file:c.file},'*');
+          return;
+        }
+        try{
+          sessionStorage.setItem('galleryFreshTemplate', c.file);
+          localStorage.removeItem('selectedTemplateHtml');
+          localStorage.removeItem('selectedTemplateName');
+          localStorage.setItem('lastTemplateFile', c.file);
+        }catch(e){}
+        window.location.href='editor.html?template='+encodeURIComponent(c.file);
+      }
+
+      openBtn.addEventListener('click',e=>{e.stopPropagation(); goToEditor();});
+      previewBtn.addEventListener('click',e=>{
+        e.stopPropagation();
+        const encodedPath = c.file.split('/').map(encodeURIComponent).join('/');
+        window.open('templates/'+encodedPath,'_blank','noopener');
+      });
+
+      actions.appendChild(openBtn); actions.appendChild(previewBtn);
+      card.addEventListener('click',()=>{ goToEditor(); });
+      card.addEventListener('keydown',e=>{if(e.key==='Enter' || e.key===' '){e.preventDefault();card.click();}});
+      frag.appendChild(card);
+    });
+    gridEl.appendChild(frag);
+    const pillParts = [
+      `<span class='pill'><i class='fa-solid fa-layer-group'></i> Category: ${selectedCategory}</span>`,
+      `<span class='pill'><i class='fa-solid fa-database'></i> Showing: ${formatNumber(cards.length)}</span>`
+    ];
+    if(query){ pillParts.push(`<span class='pill pill-accent'><i class='fa-solid fa-highlighter'></i> Search: ${query}</span>`); }
+    statsBar.innerHTML = pillParts.join('');
+  }
+
+  searchInput.addEventListener('input', debouncedFilter);
+  catSelect.addEventListener('change', (e)=>{ selectedCategory = e.target.value; filterAndRender(); });
+
+  filterAndRender();
+  (function(){
+    const el=document.getElementById('templatesGrid');
+    if(!el) return; if('IntersectionObserver' in window){
+      const io=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){el.classList.add('is-visible'); io.disconnect();}})},{threshold:.15}); io.observe(el);
+    } else { el.classList.add('is-visible'); }
+  })();
+
+  (function ensureToast(){ if(document.querySelector('.toast-host')) return; const host=document.createElement('div'); host.className='toast-host'; document.body.appendChild(host); window.showToast=function(msg,type='info'){const t=document.createElement('div'); t.className='toast'; if(type==='success') t.classList.add('t-success'); if(type==='error') t.classList.add('t-error'); if(type==='warn') t.style.background='linear-gradient(145deg,#fff3cd,#ffffff)'; t.textContent=msg; host.appendChild(t); setTimeout(()=>t.classList.add('show'),20); setTimeout(()=>{t.classList.remove('show'); setTimeout(()=>t.remove(),350);},4000);} })();
+  </script>
+</body>
+</html>

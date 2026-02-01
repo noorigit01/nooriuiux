@@ -1,0 +1,23 @@
+/* Design System (shared) */
+:root {
+  --accent:#0b5ed7;--accent-rgb:11,94,215;--accent-weak:#7fb7ff;
+  --bg:#ffffff;--bg-alt:#f6f9fc;--bg-soft:#eef5fb;--panel:#ffffff;
+  --text:#0f1720;--muted:#6b7280;--border:rgba(15,23,32,.08);
+  --radius:18px;--shadow-sm:0 2px 10px rgba(3,12,36,.08);
+  --shadow:0 8px 28px rgba(3,12,36,.06);
+  --shadow-strong:0 18px 46px -10px rgba(3,12,36,.45);
+  --focus:0 0 0 3px rgba(11,94,215,.35);--danger:#d32f2f;
+}
+[data-theme='dark'] {
+  --bg:#0e141a;--bg-alt:#1a2430;--bg-soft:#172029;--panel:#1b2732;
+  --text:#f4f7fa;--muted:#9ba6b2;--border:rgba(255,255,255,.09);
+  --shadow:0 10px 34px -6px rgba(0,0,0,.6);
+  --shadow-strong:0 18px 46px -10px rgba(0,0,0,.75);
+}
+/* Utility Buttons */
+.btn-basic {background:var(--accent);color:#fff;border:none;border-radius:14px;padding:.75rem 1.1rem;font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;letter-spacing:.3px;transition:.25s}
+.btn-basic:hover,.btn-basic:focus{transform:translateY(-3px);box-shadow:0 10px 30px -6px rgba(var(--accent-rgb),.55);outline:none}
+.btn-outline {background:var(--bg-alt);color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover,.btn-outline:focus{background:var(--accent);color:#fff;border-color:rgba(var(--accent-rgb),.6)}
+.small-badge{background:var(--bg-alt);border:1px solid var(--border);padding:.35rem .65rem;border-radius:999px;font-size:.62rem;font-weight:600;letter-spacing:.4px;display:inline-flex;align-items:center;gap:.35rem}
+.scroll-smooth{scroll-behavior:smooth}

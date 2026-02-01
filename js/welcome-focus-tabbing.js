@@ -1,0 +1,1 @@
+(function(){function handleFirstTab(e){if(e.key==='Tab'){document.documentElement.classList.add('user-tabbing');window.removeEventListener('keydown',handleFirstTab);}}window.addEventListener('keydown',handleFirstTab);})();

@@ -1,0 +1,1 @@
+(function(){try{const has=!!localStorage.getItem('exportedTemplate');if(has){const btn=document.getElementById('continueBtn');if(btn){btn.style.display='inline-flex';btn.addEventListener('click',()=>{window.location.href='editor.html';});}}}catch(e){}})();
